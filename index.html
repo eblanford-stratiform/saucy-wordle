@@ -398,7 +398,7 @@ function drawBoard(){
   let rank=0,prev=null;
   rows.forEach((r,i)=>{if(!prev||r.tot!==prev.tot||r.avg!==prev.avg)rank=i+1;r.rank=rank;prev=r});
   const top=rows.filter(r=>r.n).slice(0,3);
-  $('podium').innerHTML=[top[1],top[0],top[2]].map((r,i)=>r?`<div class="pod p${[2,1,3][i]}"><b>${esc(r.p.name)}</b><small>${["Head chef","Sous chef","Line cook"][r.rank-1]||""} · ${fmt(r.tot)} pts</small><div class="blk">${r.rank}</div></div>`:'<div></div>').join('');
+  $('podium').innerHTML=[top[1],top[0],top[2]].map((r,i)=>r?`<div class="pod p${r.rank}"><b>${esc(r.p.name)}</b><small>${["Head chef","Sous chef","Line cook"][r.rank-1]||""} · ${fmt(r.tot)} pts</small><div class="blk">${r.rank}</div></div>`:'<div></div>').join('');
   $('podium').style.display=top.length?'':'none';
   const mx=Math.max(1,...rows.flatMap(r=>r.dist));
   $('lb').tBodies[0].innerHTML=rows.length?rows.map(r=>`<tr><td class="rk">${r.n?r.rank:'–'}</td><td class="nm">${esc(r.p.name)}${r.p.id===st.me?'<span class="you">you</span>':''}</td><td class="num pts">${fmt(r.tot)}</td><td class="num">${r.n}</td><td class="num">${r.n?Math.round(r.solved/r.n*100)+'%':'–'}</td><td class="num">${r.avg==null?'–':r.avg.toFixed(2)}</td><td class="num">${r.streak?`<span class="fire">${r.streak}</span>`:'0'}</td><td><div class="dist" title="${r.dist.map((c,i)=>(i<6?i+1:'X')+': '+c).join(', ')}">${r.dist.map(c=>`<i style="height:${c?Math.max(10,c/mx*100):0}%"></i>`).join('')}</div></td></tr>`).join(''):'<tr><td colspan="8" class="muted">Nobody on the board yet. Log your first score to join.</td></tr>';
