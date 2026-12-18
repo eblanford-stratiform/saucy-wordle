@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffbf2,#16110f);--ink:light-dark(#1a1a1b,#f0f0f0);--mute:light-dark(#6b6e70,#9a9c9e);--g:light-dark(#6aaa64,#538d4e);--y:light-dark(#c9b458,#b59f3b);--x:light-dark(#787c7e,#3a3a3c);--line:light-dark(#e2d6c0,#3d332d);--soft:light-dark(#f8eedb,#241c18);--gd:light-dark(#3f7a3a,#2f5f2b);--red:light-dark(#c4302b,#9e2a24);--noodle:#f6d98b}
+:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#14120e);--ink:light-dark(#22190f,#f3ede2);--mute:light-dark(#6f6556,#a69c8c);--g:light-dark(#6aaa64,#538d4e);--y:light-dark(#c9b458,#b59f3b);--x:light-dark(#787c7e,#3a3a3c);--line:light-dark(#e8dfcc,#38322a);--soft:light-dark(#faf3e1,#201c16);--gd:light-dark(#3f7a3a,#2f5f2b);--pasta:#f2c14e;--pasta2:#e9ad2c;--esp:#2b1d10;--basil:light-dark(#3e7d3a,#5e9f58)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -25,16 +25,17 @@ button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visi
 <body>
 
 <style>
-header{position:relative;overflow:hidden;background:var(--red);color:#fff;padding:26px 0 24px}
+header{position:relative;overflow:hidden;background:var(--pasta);color:var(--esp);padding:26px 0 30px}
 header .wrap{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;justify-content:space-between}
-.noodles{position:absolute;inset:0 0 0 auto;width:min(720px,100%);height:100%;fill:none;stroke:var(--noodle);stroke-width:7;stroke-linecap:round;opacity:.28;pointer-events:none}
+.noodles{position:absolute;inset:0 0 0 auto;width:min(760px,100%);height:100%;fill:none;stroke:#fff3c9;stroke-width:8;stroke-linecap:round;opacity:.6;pointer-events:none}
 .logo{display:flex;flex-wrap:wrap;gap:4px}
-.logo .t{width:clamp(30px,5.2vw,48px);aspect-ratio:1;font-size:clamp(17px,3vw,27px);background:var(--g);border-radius:3px;animation:pop .5s both;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.logo .t{width:clamp(30px,5.2vw,48px);aspect-ratio:1;font-size:clamp(17px,3vw,27px);background:#538d4e;border-radius:3px;animation:pop .5s both;box-shadow:0 3px 0 rgba(43,29,16,.25)}
 @keyframes pop{from{transform:rotateX(90deg)}to{transform:none}}
-.kicker{margin:10px 0 0;font-weight:800;font-size:15px;color:var(--noodle)}
+.kicker{margin:10px 0 0;font-weight:800;font-size:15px}
 header p{margin:0;font-weight:600;max-width:42ch}
-#status{font-size:14px;opacity:.9}
-.cloth{height:22px;background:repeating-conic-gradient(var(--red) 0 25%,light-dark(#fff,#2a2220) 0 50%) 0 0/22px 22px;opacity:.85}
+#status{font-size:14px;opacity:.8}
+.wave{display:block;width:100%;height:18px;margin-top:-1px}
+.wave path{fill:var(--pasta)}
 </style>
 <header>
   <svg class="noodles" viewBox="0 0 680 172" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M-20 30 C 60 2, 140 58, 220 30 S 380 2, 460 30 S 620 58, 700 30" /><path d="M-20 58 C 60 30, 140 86, 220 58 S 380 30, 460 58 S 620 86, 700 58" /><path d="M-20 86 C 60 58, 140 114, 220 86 S 380 58, 460 86 S 620 114, 700 86" /><path d="M-20 114 C 60 86, 140 142, 220 114 S 380 86, 460 114 S 620 142, 700 114" /><path d="M-20 142 C 60 114, 140 170, 220 142 S 380 114, 460 142 S 620 170, 700 142" /></svg>
@@ -44,12 +45,12 @@ header p{margin:0;font-weight:600;max-width:42ch}
       <div class="kicker">Team Spaghetti · Wordle league</div>
     </div>
     <div>
-      <p>Weekdays only. Log once a day, and fix it if you fat-fingered it. Lowest guesses get the most sauce.</p>
+      <p>Weekdays only. Log once a day, and fix it if you fat-fingered it. Fewest guesses get the most sauce.</p>
       <div id="status">Connecting to saved scores…</div>
     </div>
   </div>
 </header>
-<div class="cloth" aria-hidden="true"></div>
+<svg class="wave" viewBox="0 0 1200 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V6C1100 18 1000 18 900 8S700 -2 600 8 400 18 300 8 100 -2 0 8Z"/></svg>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding:28px 0 36px}
@@ -61,6 +62,8 @@ select,input[type=text],input[type=password]{width:100%;min-height:44px;font-siz
 .keys{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .keys button{min-height:52px;border:0;border-radius:4px;background:var(--line);font-weight:900;font-size:20px}
 .keys button[aria-pressed=true]{background:var(--g);color:#fff}
+.share{width:100%;min-height:44px;font:15px/1.3 inherit;padding:8px 10px;border:2px dashed var(--line);border-radius:4px;background:var(--bg);resize:vertical}
+#shareNote{font-size:13px;margin-top:4px;color:var(--mute)}#shareNote.ok{color:var(--basil);font-weight:700}
 .keys button.xk[aria-pressed=true]{background:var(--x)}
 .miss{margin-top:12px;display:none}.miss.on{display:block}
 .step{display:flex;align-items:center;gap:10px;margin:6px 0}
@@ -70,8 +73,10 @@ select,input[type=text],input[type=password]{width:100%;min-height:44px;font-siz
 .prev{display:flex;gap:4px;margin-top:10px}
 .prev .t{width:38px;height:38px;font-size:16px;background:var(--x)}
 .prev .t.gg{background:var(--g)}.prev .t.yy{background:var(--y)}
-.save{width:100%;min-height:52px;margin-top:16px;border:0;border-radius:4px;background:var(--red);color:#fff;font-weight:900;font-size:18px}
-.save:disabled{opacity:.4;cursor:not-allowed}
+.save{width:100%;min-height:52px;margin-top:16px;border:0;border-radius:4px;background:var(--esp);color:#fff6dc;font-weight:900;font-size:18px}
+.save:disabled{background:var(--line);color:var(--mute);cursor:not-allowed}
+:root[data-theme=dark] .save:not(:disabled){background:var(--pasta);color:var(--esp)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .save:not(:disabled){background:var(--pasta);color:var(--esp)}}
 #note{font-size:14px;min-height:1.5em;margin:10px 0 0}
 #note.err{color:#c0392b}
 </style>
@@ -83,7 +88,10 @@ select,input[type=text],input[type=password]{width:100%;min-height:44px;font-siz
     <select id="me"><option value="">Pick your name…</option></select>
     <label class="l" for="day">Day</label>
     <select id="day"></select>
-    <label class="l" id="gl">Guesses</label>
+    <label class="l" for="share">Paste your Wordle share <span class="muted" style="font-weight:400">(optional, shows your real grid)</span></label>
+    <textarea id="share" class="share" rows="2" placeholder="Paste from Wordle’s Share button"></textarea>
+    <div id="shareNote"></div>
+    <label class="l" id="gl">Or tap your guesses</label>
     <div class="keys" role="group" aria-labelledby="gl" id="keys"></div>
     <div class="miss" id="miss">
       <div class="muted" style="font-size:14px">Didn't get it? Count the letters in your last row (5 at most, combined).</div>
@@ -104,7 +112,7 @@ select,input[type=text],input[type=password]{width:100%;min-height:44px;font-siz
   .card{text-align:center}
   .mini{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;width:100%;max-width:110px;margin:0 auto 8px}
   .mini i{aspect-ratio:1;border:2px solid var(--line);border-radius:2px}
-  .mini i.x{background:var(--x);border-color:var(--x)}.mini i.g{background:var(--g);border-color:var(--g)}.mini i.y{background:var(--y);border-color:var(--y)}
+  .mini i.a{background:var(--line);border-color:var(--line)}.mini i.x{background:var(--x);border-color:var(--x)}.mini i.g{background:var(--g);border-color:var(--g)}.mini i.y{background:var(--y);border-color:var(--y)}
   .card b{display:block;font-weight:800;overflow-wrap:anywhere}
   .card small{color:var(--mute);font-size:13px}
   .card.wait .mini{opacity:.55}
@@ -113,6 +121,7 @@ select,input[type=text],input[type=password]{width:100%;min-height:44px;font-siz
   <div class="today">
     <h2>Today's plates<span id="todayLbl"></span></h2>
     <div class="grids" id="grids"><div class="empty">Loading…</div></div>
+    <p class="muted" style="font-size:13px;margin:16px 0 0">Real grids show when someone pastes their Wordle share. Otherwise you see the row they solved on in green, with plain tiles for the guesses before it.</p>
   </div>
 </section>
 
@@ -121,7 +130,7 @@ select,input[type=text],input[type=password]{width:100%;min-height:44px;font-siz
 .head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;margin-bottom:18px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px}
 .tabs button{min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:4px;background:none;font-weight:800}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--pasta);color:var(--esp);border-color:var(--pasta)}
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;max-width:640px;margin:0 auto 26px}
 .pod{text-align:center}
 .pod b{display:block;font-weight:900;font-size:18px;overflow-wrap:anywhere}
@@ -177,39 +186,42 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 </section>
 
 <style>
-.roster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px}
-@media(max-width:760px){.roster{grid-template-columns:minmax(0,1fr)}}
+.admin{max-width:640px}
+.admin summary{cursor:pointer;font-weight:900;font-size:20px;min-height:44px;display:flex;align-items:center;gap:10px;list-style:none}
+.admin summary::-webkit-details-marker{display:none}
+.admin summary::before{content:"+";display:grid;place-items:center;width:28px;height:28px;border-radius:4px;background:var(--soft);font-size:20px}
+.admin[open] summary::before{content:"−"}
+.adminBody{background:var(--soft);padding:18px;border-radius:6px;margin-top:8px}
 .plist{list-style:none;margin:0;padding:0}
 .plist li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .plist li span{flex:1;font-weight:800}
 .plist small{color:var(--mute);font-weight:400;font-size:13px;margin-left:6px}
 .sm{min-height:40px;padding:0 12px;border:2px solid var(--line);border-radius:4px;background:none;font-weight:700;font-size:14px}
 .sm.warn{border-color:#c0392b;color:#c0392b}
-.add{display:flex;gap:8px}.add button{min-height:44px;padding:0 18px;border:0;border-radius:4px;background:var(--g);color:#fff;font-weight:900}
+.add{display:flex;gap:8px}.add button{min-height:44px;padding:0 18px;border:0;border-radius:4px;background:var(--esp);color:#fff6dc;font-weight:900}
 </style>
 <section class="band" id="team">
-  <div class="roster">
-    <div>
-      <h2 style="margin-bottom:12px">In the pot</h2>
-      <ul class="plist" id="plist"></ul>
-    </div>
-    <div class="panel">
-      <h2 style="font-size:20px">Team admin</h2>
-      <form class="add" id="adminf" style="margin-top:12px">
+  <details class="admin" id="adminBox">
+    <summary>Team admin</summary>
+    <div class="adminBody">
+      <form class="add" id="adminf">
         <input type="password" id="adminPw" placeholder="Admin password" aria-label="Admin password" autocomplete="off">
         <button type="submit">Unlock</button>
       </form>
-      <form class="add" id="addf" style="margin-top:12px" hidden>
-        <input type="text" id="newName" maxlength="30" placeholder="New player's name" aria-label="New player name" autocomplete="off">
-        <button type="submit">Add</button>
-      </form>
-      <p class="muted" id="adminNote" style="font-size:14px;margin:12px 0 0">Adding and removing players needs the admin password. Each player picks a PIN the first time they log, so nobody else can log under their name. If someone forgets theirs, the admin can reset it, and the admin password also works as anyone's PIN for fixing mistakes.</p>
+      <div id="adminArea" hidden>
+        <h2 style="font-size:22px;margin:4px 0 10px">In the pot</h2>
+        <ul class="plist" id="plist"></ul>
+        <form class="add" id="addf" style="margin-top:14px">
+          <input type="text" id="newName" maxlength="30" placeholder="New player's name" aria-label="New player name" autocomplete="off">
+          <button type="submit">Add</button>
+        </form>
+      </div>
+      <p class="muted" id="adminNote" style="font-size:14px;margin:12px 0 0">For adding and removing players, or resetting a forgotten PIN. The admin password also works as anyone's PIN for fixing mistakes.</p>
     </div>
-  </div>
+  </details>
 </section>
 </main>
-<div class="cloth" aria-hidden="true" style="margin-top:20px"></div>
-<p class="muted" style="text-align:center;font-size:14px;margin:14px 0 24px">Made with extra sauce for Team Spaghetti.</p>
+<p class="muted" style="text-align:center;font-size:14px;margin:28px 0 24px">Made with extra sauce for Team Spaghetti.</p>
 
 
 <script src="config.js"></script>
@@ -233,7 +245,8 @@ const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 
 const cfg=window.WORDLE_CONFIG||{};
 let sb=null,players=[],scores={},loaded=false,admin='';
-let st={me:ls.get('wb-me')||'',day:recent[0],g:0,green:0,yellow:0,period:'week',confirm:''};
+let st={me:ls.get('wb-me')||'',day:recent[0],g:0,green:0,yellow:0,grid:null,period:'week',confirm:''};
+const onBoard=()=>players.filter(p=>p.claimed);
 
 const pts=s=>s.g>=1?7-s.g:(s.green||0)*0.2+(s.yellow||0)*0.1;
 const fmt=n=>Math.round(n*10)/10;
@@ -258,7 +271,8 @@ function syncExisting(){
   if(!loaded||k===lastLoaded)return;
   lastLoaded=k;
   const s=scores[k];
-  if(s){st.g=s.g;st.green=s.green||0;st.yellow=s.yellow||0}else{st.g=0;st.green=0;st.yellow=0}
+  if(s){st.g=s.g;st.green=s.green||0;st.yellow=s.yellow||0;st.grid=s.grid||null}else{st.g=0;st.green=0;st.yellow=0;st.grid=null}
+  $('share').value='';shareMsg('');
 }
 function drawEntry(){
   syncExisting();
@@ -269,8 +283,9 @@ function drawEntry(){
   const p=players.find(x=>x.id===st.me);
   const ex=scores[key(st.day,st.me)];
   $('pinHelp').textContent=!p?'':p.claimed?`Enter the PIN ${p.name} picked. Saved on this device after the first time.`:`First time for ${p.name}: pick any 4–8 digits. It locks this name to you.`;
-  $('save').textContent=ex?'Update score':'Save score';
-  $('save').disabled=saving||!sb||!p||!st.g||!$('pin').value.trim();
+  const pinOk=!!$('pin').value.trim();
+  $('save').textContent=saving?'Saving…':!p?'Pick your name first':!st.g?'Pick your guesses':!pinOk?'Enter your PIN':ex?'Update score':'Save score';
+  $('save').disabled=saving||!sb||!p||!st.g||!pinOk;
   if(saving)return;
   const n=$('note');n.className='';
   if(!sb)n.textContent='';
@@ -278,10 +293,35 @@ function drawEntry(){
   else if(!isWk(today)&&st.day===recent[0])n.textContent='It\'s the weekend, so no games count. You can still backfill a weekday.';
   else n.textContent='';
 }
-$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.g=b.dataset.k==='X'?-1:+b.dataset.k;if(st.g!==-1){st.green=0;st.yellow=0}drawEntry()});
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.g=b.dataset.k==='X'?-1:+b.dataset.k;if(st.g!==-1){st.green=0;st.yellow=0}if(st.grid){st.grid=null;$('share').value='';shareMsg('')}drawEntry()});
+function shareMsg(t,ok){$('shareNote').textContent=t;$('shareNote').className=ok?'ok':''}
+const SQ={'\u{1F7E9}':'g','\u{1F7E7}':'g','\u{1F7E8}':'y','\u{1F7E6}':'y','\u2B1B':'b','\u2B1C':'b'};
+function parseShare(text){
+  // Slack and other chat apps turn the squares into names like :large_green_square:
+  const t=text.replace(/:([a-z_]+):/gi,(m,n)=>({large_green_square:'\u{1F7E9}',large_yellow_square:'\u{1F7E8}',white_large_square:'\u2B1C',black_large_square:'\u2B1B',large_orange_square:'\u{1F7E7}',large_blue_square:'\u{1F7E6}'}[n.toLowerCase()]||' ')).replace(/[^\S\n]+/g,' ');
+  const head=t.match(/(?:^|\s)([1-6X])\/6/i);
+  const body=head?t.slice(t.indexOf(head[0])+head[0].length):t;
+  // read every square in order and ignore line breaks, since pasted rows sometimes wrap
+  const sq=Array.from(body).map(ch=>SQ[ch]).filter(Boolean);
+  if(!sq.length||sq.length%5||sq.length>30)return null;
+  const rows=[];for(let i=0;i<sq.length;i+=5)rows.push(sq.slice(i,i+5).join(''));
+  const last=rows[rows.length-1],won=last==='ggggg';
+  if(rows.slice(0,-1).includes('ggggg'))return null;
+  if(!won&&rows.length!==6)return null;
+  if(head&&(head[1].toUpperCase()==='X'?won:(!won||+head[1]!==rows.length)))return null;
+  const cnt=ch=>[...last].filter(x=>x===ch).length;
+  return{g:won?rows.length:-1,green:won?0:cnt('g'),yellow:won?0:cnt('y'),grid:rows.join('/')};
+}
+$('share').addEventListener('input',()=>{
+  const t=$('share').value.trim();
+  if(!t){st.grid=null;shareMsg('');return drawEntry()}
+  const r=parseShare(t);
+  if(!r){st.grid=null;shareMsg('Couldn\'t read that. Paste the whole share text from Wordle, including the colored squares.');return drawEntry()}
+  Object.assign(st,r);shareMsg(r.g>=1?`Got it: ${r.g}/6. Your real grid will show.`:`Got it: X/6 with ${r.green} green and ${r.yellow} yellow. Your real grid will show.`,true);drawEntry();
+});
 $('miss').addEventListener('click',e=>{
   const b=e.target.closest('button[data-s]');if(!b)return;
-  const s=b.dataset.s,other=s==='green'?st.yellow:st.green;
+  const s=b.dataset.s,other=s==='green'?st.yellow:st.green;if(st.grid){st.grid=null;$('share').value='';shareMsg('')}
   const max=s==='green'?Math.min(4,5-other):5-other;
   st[s]=Math.max(0,Math.min(max,st[s]+ +b.dataset.d));drawEntry();
 });
@@ -297,7 +337,7 @@ $('save').addEventListener('click',async()=>{
   saving=true;drawEntry();n.className='';n.textContent='Saving…';
   const had=!!scores[key(st.day,p.id)];
   try{
-    const{error}=await sb.rpc('save_score',{p_player:p.id,p_pin:pin,p_date:st.day,p_guesses:st.g===-1?0:st.g,p_green:st.g===-1?st.green:0,p_yellow:st.g===-1?st.yellow:0});
+    const{error}=await sb.rpc('save_score',{p_player:p.id,p_pin:pin,p_date:st.day,p_guesses:st.g===-1?0:st.g,p_green:st.g===-1?st.green:0,p_yellow:st.g===-1?st.yellow:0,p_grid:st.grid||null});
     if(error)throw error;
     if(pin!==admin)ls.set('wb-pin-'+p.id,pin);
     saving=false;await load();
@@ -310,7 +350,8 @@ const grid=s=>{
   const cells=[];
   for(let r=1;r<=6;r++)for(let c=0;c<5;c++){
     let cl='';
-    if(s){if(s.g>=1){if(r<s.g)cl='x';else if(r===s.g)cl='g'}else cl=r<6?'x':c<s.green?'g':c<s.green+s.yellow?'y':'x'}
+    if(s&&s.grid){const row=s.grid.split('/')[r-1];if(row)cl={g:'g',y:'y',b:'x'}[row[c]]}
+    else if(s){if(s.g>=1){if(r<s.g)cl='a';else if(r===s.g)cl='g'}else cl=r<6?'a':c<s.green?'g':c<s.green+s.yellow?'y':'x'}
     cells.push(`<i class="${cl}"></i>`);
   }
   return `<div class="mini" aria-hidden="true">${cells.join('')}</div>`;
@@ -320,8 +361,9 @@ function drawToday(){
   $('todayLbl').textContent=show===T?nice(T):nice(show)+' (last weekday)';
   if(!sb)return;
   if(!loaded){$('grids').innerHTML='<div class="empty">Loading…</div>';return}
-  if(!players.length){$('grids').innerHTML='<div class="empty">The pot’s empty. Unlock Team admin at the bottom of the page and add your team.</div>';return}
-  const rows=players.map(p=>({p,s:scores[key(show,p.id)]})).sort((a,b)=>(a.s?0:1)-(b.s?0:1)||(b.s?pts(b.s):0)-(a.s?pts(a.s):0));
+  const ps=onBoard();
+  if(!ps.length){$('grids').innerHTML=players.length?'<div class="empty">Nobody has plated up yet. Pick your name, log a score, and you’re on the board.</div>':'<div class="empty">The pot’s empty. Open Team admin at the bottom of the page and add your team.</div>';return}
+  const rows=ps.map(p=>({p,s:scores[key(show,p.id)]})).sort((a,b)=>(a.s?0:1)-(b.s?0:1)||(b.s?pts(b.s):0)-(a.s?pts(a.s):0));
   $('grids').innerHTML=rows.map(({p,s})=>`<div class="card ${s?'':'wait'}">${grid(s)}<b>${esc(p.name)}</b><small>${s?(s.g>=1?s.g+'/6':`X/6 · ${s.green}G ${s.yellow}Y`):'Still boiling'}</small></div>`).join('');
 }
 function inPeriod(d){
@@ -340,7 +382,7 @@ function streak(pid){
   return n;
 }
 function standings(){
-  return players.map(p=>{
+  return onBoard().map(p=>{
     const list=Object.values(scores).filter(s=>s.player===p.id&&inPeriod(s.date));
     const tot=list.reduce((a,s)=>a+pts(s),0);
     const solved=list.filter(s=>s.g>=1).length;
@@ -359,18 +401,18 @@ function drawBoard(){
   $('podium').innerHTML=[top[1],top[0],top[2]].map((r,i)=>r?`<div class="pod p${[2,1,3][i]}"><b>${esc(r.p.name)}</b><small>${["Head chef","Sous chef","Line cook"][r.rank-1]||""} · ${fmt(r.tot)} pts</small><div class="blk">${r.rank}</div></div>`:'<div></div>').join('');
   $('podium').style.display=top.length?'':'none';
   const mx=Math.max(1,...rows.flatMap(r=>r.dist));
-  $('lb').tBodies[0].innerHTML=rows.length?rows.map(r=>`<tr><td class="rk">${r.n?r.rank:'–'}</td><td class="nm">${esc(r.p.name)}${r.p.id===st.me?'<span class="you">you</span>':''}</td><td class="num pts">${fmt(r.tot)}</td><td class="num">${r.n}</td><td class="num">${r.n?Math.round(r.solved/r.n*100)+'%':'–'}</td><td class="num">${r.avg==null?'–':r.avg.toFixed(2)}</td><td class="num">${r.streak?`<span class="fire">${r.streak}</span>`:'0'}</td><td><div class="dist" title="${r.dist.map((c,i)=>(i<6?i+1:'X')+': '+c).join(', ')}">${r.dist.map(c=>`<i style="height:${c?Math.max(10,c/mx*100):0}%"></i>`).join('')}</div></td></tr>`).join(''):'<tr><td colspan="8" class="muted">No players yet.</td></tr>';
+  $('lb').tBodies[0].innerHTML=rows.length?rows.map(r=>`<tr><td class="rk">${r.n?r.rank:'–'}</td><td class="nm">${esc(r.p.name)}${r.p.id===st.me?'<span class="you">you</span>':''}</td><td class="num pts">${fmt(r.tot)}</td><td class="num">${r.n}</td><td class="num">${r.n?Math.round(r.solved/r.n*100)+'%':'–'}</td><td class="num">${r.avg==null?'–':r.avg.toFixed(2)}</td><td class="num">${r.streak?`<span class="fire">${r.streak}</span>`:'0'}</td><td><div class="dist" title="${r.dist.map((c,i)=>(i<6?i+1:'X')+': '+c).join(', ')}">${r.dist.map(c=>`<i style="height:${c?Math.max(10,c/mx*100):0}%"></i>`).join('')}</div></td></tr>`).join(''):'<tr><td colspan="8" class="muted">Nobody on the board yet. Log your first score to join.</td></tr>';
 }
 function drawWeek(){
   $('wkTitle').textContent='Week of '+nice(week[0],{month:'short',day:'numeric'});
   const head='<div></div>'+week.map(d=>`<div class="h">${esc(nice(d,{weekday:'short'}))}<br>${parse(d).getDate()}</div>`).join('');
-  $('wk').innerHTML=players.length?head+players.map(p=>`<div class="n">${esc(p.name)}</div>`+week.map(d=>{
+  $('wk').innerHTML=onBoard().length?head+onBoard().map(p=>`<div class="n">${esc(p.name)}</div>`+week.map(d=>{
     const s=scores[key(d,p.id)];
     if(d>T)return '<div class="c f"></div>';
     if(!s)return '<div class="c e" title="No score">·</div>';
     return `<div class="c ${s.g>=1?(s.g<=2?'y':'g'):''}" title="${s.g>=1?s.g+' guesses':'Missed: '+s.green+' green, '+s.yellow+' yellow'}">${s.g>=1?s.g:'X'}</div>`;
   }).join('')).join(''):'';
-  const all=Object.values(scores).filter(s=>inPeriod(s.date)&&players.some(p=>p.id===s.player));
+  const all=Object.values(scores).filter(s=>inPeriod(s.date)&&onBoard().some(p=>p.id===s.player));
   const rows=standings();
   const best=rows.filter(r=>r.n>=2).sort((a,b)=>a.avg-b.avg)[0];
   const lucky=rows.filter(r=>r.dist[0]+r.dist[1]).sort((a,b)=>(b.dist[0]*2+b.dist[1])-(a.dist[0]*2+a.dist[1]))[0];
@@ -391,8 +433,8 @@ function drawWeek(){
 function drawRoster(){
   $('plist').innerHTML=players.length?players.map(p=>{
     const c=st.confirm===p.id;
-    return `<li><span>${esc(p.name)}${p.claimed?'<small>has a PIN</small>':''}</span>${admin&&p.claimed?`<button class="sm" data-u="${esc(p.id)}" type="button">Reset PIN</button>`:''}${admin?`<button class="sm ${c?'warn':''}" data-r="${esc(p.id)}" type="button">${c?'Remove + scores, sure?':'Remove'}</button>`:''}</li>`;
-  }).join(''):'<li class="muted">Nobody yet. Unlock Team admin to add players.</li>';
+    return `<li><span>${esc(p.name)}${p.claimed?'<small>on the board</small>':'<small>hasn’t logged yet</small>'}</span>${admin&&p.claimed?`<button class="sm" data-u="${esc(p.id)}" type="button">Reset PIN</button>`:''}${admin?`<button class="sm ${c?'warn':''}" data-r="${esc(p.id)}" type="button">${c?'Remove + scores, sure?':'Remove'}</button>`:''}</li>`;
+  }).join(''):'<li class="muted">Nobody yet. Add your first player below.</li>';
 }
 const note=(t,err)=>{$('adminNote').textContent=t;$('adminNote').style.color=err?'#c0392b':''};
 $('adminf').addEventListener('submit',async e=>{
@@ -401,8 +443,8 @@ $('adminf').addEventListener('submit',async e=>{
   const{data,error}=await sb.rpc('check_admin',{p_pin:pw});
   if(error)return note('Could not check: '+msg(error),true);
   if(!data)return note('That admin password is wrong.',true);
-  admin=pw;$('adminPw').value='';$('adminf').hidden=true;$('addf').hidden=false;
-  note('Unlocked on this visit. Add players, reset PINs or remove people. Refreshing the page locks it again.');drawRoster();
+  admin=pw;$('adminPw').value='';$('adminf').hidden=true;$('adminArea').hidden=false;
+  note('Unlocked for this visit. Players without a PIN haven’t logged a score yet, so they’re not on the board. Refreshing the page locks this again.');drawRoster();
 });
 $('addf').addEventListener('submit',async e=>{
   e.preventDefault();
@@ -444,10 +486,10 @@ async function fetchAll(table,cols){
 }
 async function load(){
   try{
-    const[ps,ss]=await Promise.all([fetchAll('players','id,name,claimed,created_at'),fetchAll('scores','player_id,play_date,guesses,green,yellow,edits')]);
+    const[ps,ss]=await Promise.all([fetchAll('players','id,name,claimed,created_at'),fetchAll('scores','player_id,play_date,guesses,green,yellow,edits,grid')]);
     players=ps.sort((a,b)=>a.created_at<b.created_at?-1:a.created_at>b.created_at?1:0);
     const next={};
-    for(const r of ss){const v={player:r.player_id,date:r.play_date,g:r.guesses||-1,green:r.green||0,yellow:r.yellow||0,edits:r.edits||0};next[key(v.date,v.player)]=v}
+    for(const r of ss){const v={player:r.player_id,date:r.play_date,g:r.guesses||-1,green:r.green||0,yellow:r.yellow||0,edits:r.edits||0,grid:r.grid||null};next[key(v.date,v.player)]=v}
     scores=next;
     const first=!loaded;loaded=true;
     $('status').textContent=`${players.length} player${players.length===1?'':'s'} · ${ss.length} games logged`;
